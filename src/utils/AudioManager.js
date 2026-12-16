@@ -20,7 +20,6 @@ class AudioManager {
 		this.volumeScale = 1.0;
 
 		this.defaultAudioFiles = {
-			bg: 'music/WildBoarInn.mp3',
 			ouch: 'Ouch.mp3',
 			cheer: 'Cheer.mp3',
 			headshot: 'AnvilHit.mp3',
@@ -41,8 +40,12 @@ class AudioManager {
 			trumpet: 'outcomes/trumpet.mp3',
 		};
 
+		// Streamed so it can start before the whole file has downloaded
+		this.musicFiles = { bg: 'music/WildBoarInn.mp3' };
+
 		this.setupUserGestureListener();
 		this.preloadDefaultAudio();
+		this.playMusic('bg', { volume: 0.2 });
 		return this;
 	}
 
@@ -55,8 +58,8 @@ class AudioManager {
 		});
 
 		if (this.bgMusic) {
-			const musicBaseVolume = this.bgMusic.userData.baseVolume || 0.2;
-			this.bgMusic.setVolume(value ? 0 : musicBaseVolume * this.volumeScale);
+			const musicBaseVolume = this.bgMusic.baseVolume ?? 0.2;
+			this.bgMusic.volume = value ? 0 : musicBaseVolume * this.volumeScale;
 		}
 	}
 
@@ -70,10 +73,7 @@ class AudioManager {
 
 	async preloadDefaultAudio() {
 		try {
-			// Start the music without waiting for the other files
-			const { bg, ...effects } = this.defaultAudioFiles;
-			const music = this.load('bg', bg).then(() => this.playMusic('bg', { volume: 0.2 }));
-			await Promise.all([music, this.loadAll(effects)]);
+			await this.loadAll(this.defaultAudioFiles);
 			console.log('Default audio files preloaded');
 		} catch (error) {
 			console.error('Failed to preload default audio:', error);
@@ -147,8 +147,8 @@ class AudioManager {
 
 		// Apply to background music
 		if (this.bgMusic) {
-			const musicBaseVolume = this.bgMusic.userData.baseVolume || 0.2;
-			this.bgMusic.setVolume(this.muted ? 0 : musicBaseVolume * this.volumeScale);
+			const musicBaseVolume = this.bgMusic.baseVolume ?? 0.2;
+			this.bgMusic.volume = this.muted ? 0 : musicBaseVolume * this.volumeScale;
 		}
 
 		return this.volumeScale;
@@ -207,21 +207,20 @@ class AudioManager {
 			return;
 		}
 		this.stopMusic();
-		const buffer = this.buffers.get(name);
-		if (!buffer) return;
+		const file = this.musicFiles[name];
+		if (!file) return;
 
 		let volume = options.volume;
 		if (typeof volume !== 'number' || !isFinite(volume)) volume = 0.5;
 
-		this.bgMusic = new THREE.Audio(this.listener);
-		this.bgMusic.setBuffer(buffer);
-		this.bgMusic.setLoop(true);
+		this.bgMusic = new Audio(`${this.basePath}${file}`);
+		this.bgMusic.loop = true;
 
-		// Store the base volume in userData for reference
-		this.bgMusic.userData.baseVolume = volume;
+		// Store the base volume for reference
+		this.bgMusic.baseVolume = volume;
 
 		// Apply volume with scaling
-		this.bgMusic.setVolume(this.muted ? 0 : volume * this.volumeScale);
+		this.bgMusic.volume = this.muted ? 0 : volume * this.volumeScale;
 
 		// Start playing, unless the system is paused
 		if (!this.paused || options.ignoreSystemPause) {
@@ -234,15 +233,15 @@ class AudioManager {
 
 	stopMusic() {
 		if (this.bgMusic) {
-			this.bgMusic.stop();
+			this.bgMusic.pause();
 			this.bgMusic = null;
 		}
 	}
 
 	setMusicVolume(value) {
 		if (this.bgMusic) {
-			this.bgMusic.userData.baseVolume = value;
-			this.bgMusic.setVolume(this.muted ? 0 : value * this.volumeScale);
+			this.bgMusic.baseVolume = value;
+			this.bgMusic.volume = this.muted ? 0 : value * this.volumeScale;
 		}
 	}
 
@@ -291,7 +290,7 @@ class AudioManager {
 			}
 		});
 
-		if (this.bgMusic && this.bgMusic.isPlaying) {
+		if (this.bgMusic && !this.bgMusic.paused) {
 			this.bgMusic.pause();
 			this.bgMusic._wasPaused = true;
 		}
