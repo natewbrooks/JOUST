@@ -524,6 +524,7 @@ class Game {
 	setupGameResetListener() {
 		gameStateManager.on('gameReset', () => {
 			console.log('Resetting game completely');
+			audioManager.playMusic('bg', { volume: 0.2 });
 			this.resetGame();
 		});
 	}

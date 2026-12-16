@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { HiSpeakerWave, HiSpeakerXMark } from 'react-icons/hi2';
 import audioManager from '../utils/AudioManager';
+import { getAssetPath } from '../utils/AssetPath';
 
 function HomePage({ onPlay }) {
 	const [audioMuted, setAudioMuted] = useState(false);
@@ -40,7 +41,7 @@ function HomePage({ onPlay }) {
 	return (
 		<div className='w-full h-full fixed'>
 			<img
-				src='/ui/homepage/HomePage.png'
+				src={getAssetPath('/ui/homepage/HomePage.png')}
 				className='w-full h-full absolute'
 				alt='Medieval Jousting Game Homepage'
 			/>
@@ -76,7 +77,7 @@ function HomePage({ onPlay }) {
 			</div>
 			<div className='h-full w-full flex items-end justify-center absolute p-30'>
 				<img
-					src='/ui/homepage/PlayButton.png'
+					src={getAssetPath('/ui/homepage/PlayButton.png')}
 					className='w-[360px] h-[90px] z-100 cursor-pointer hover:opacity-90 active:scale-[99%] mb-12'
 					alt='Play Button'
 					onClick={handlePlayClick}
