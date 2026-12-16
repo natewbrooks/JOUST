@@ -3,6 +3,7 @@ import TextBold from './TextBold';
 import CrossedLances from './CrossedLances';
 import PennantPeg from './PennantPeg';
 import gameStateManager from '../../GameStateManager';
+import { getAssetPath } from '../../utils/AssetPath';
 
 function SplitScreenUI() {
 	const [boutMetadata, setBoutMetadata] = useState({});
@@ -129,7 +130,7 @@ function SplitScreenUI() {
 				<div
 					className={`w-fit flex flex-col justify-center items-start -top-16 -left-10 absolute z-50`}>
 					<img
-						src={'/ui/BlueTeamBanner.png'}
+						src={getAssetPath('/ui/BlueTeamBanner.png')}
 						className={`scale-80`}
 						alt={`Blue Team Banner`}
 					/>
@@ -141,7 +142,7 @@ function SplitScreenUI() {
 				<div
 					className={`w-fit flex flex-col justify-center items-end -top-16 -right-10 absolute z-50`}>
 					<img
-						src={'/ui/RedTeamBanner.png'}
+						src={getAssetPath('/ui/RedTeamBanner.png')}
 						className={`scale-80`}
 					/>
 					<div className={`flex space-x-4 w-fit relative -left-18 z-50`}>
@@ -151,7 +152,7 @@ function SplitScreenUI() {
 
 				<div className={`absolute w-full flex  items-center justify-center h-fit`}>
 					<img
-						src={'/ui/HorizontalWoodenBeam.png'}
+						src={getAssetPath('/ui/HorizontalWoodenBeam.png')}
 						className='relative scale-x-105 w-full z-0 h-[100px]'
 						alt='Beam'
 					/>

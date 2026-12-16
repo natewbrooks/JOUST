@@ -1,24 +1,25 @@
 import { useEffect, useState, useRef } from 'react';
 import TextBold from './TextBold';
+import { getAssetPath } from '../../utils/AssetPath';
 
 function PennantPeg({ team, pts }) {
 	// Determine which pennant to show based on team and points
 	const getPennantSrc = () => {
 		switch (pts) {
 			case -1:
-				return '/ui/pennants/MissPennant.svg';
+				return getAssetPath('/ui/pennants/MissPennant.svg');
 			case 0:
 				return null; // No pennant
 			case 1:
 				return team === 'blue'
-					? '/ui/pennants/Blue1ptPennant.svg'
-					: '/ui/pennants/Red1ptPennant.svg';
+					? getAssetPath('/ui/pennants/Blue1ptPennant.svg')
+					: getAssetPath('/ui/pennants/Red1ptPennant.svg');
 			case 2:
 				return team === 'blue'
-					? '/ui/pennants/Blue2ptPennant.svg'
-					: '/ui/pennants/Red2ptPennant.svg';
+					? getAssetPath('/ui/pennants/Blue2ptPennant.svg')
+					: getAssetPath('/ui/pennants/Red2ptPennant.svg');
 			case 3:
-				return '/ui/pennants/3ptPennant.svg';
+				return getAssetPath('/ui/pennants/3ptPennant.svg');
 			default:
 				return null;
 		}

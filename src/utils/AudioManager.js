@@ -1,5 +1,6 @@
 // core/AudioManager.js
 import * as THREE from 'three';
+import { getAssetPath } from './AssetPath';
 
 class AudioManager {
 	constructor() {
@@ -11,7 +12,7 @@ class AudioManager {
 		this.buffers = new Map();
 		this.sounds = new Map();
 		this.bgMusic = null;
-		this.basePath = '/audio/';
+		this.basePath = getAssetPath('/audio/');
 		this.isInitialized = false;
 		this.pendingMusic = null;
 		this.paused = false;
@@ -26,18 +27,18 @@ class AudioManager {
 			neigh: 'HorseNeigh.mp3',
 			boo: 'Boo.mp3',
 			woosh: 'Woosh.mp3',
-			marks: '/countdown/marks.mp3',
-			ready: '/countdown/ready.mp3',
-			joust: '/countdown/joust.mp3',
-			three: '/countdown/three.mp3',
-			two: '/countdown/two.mp3',
-			one: '/countdown/one.mp3',
-			zero: '/countdown/zero.mp3',
-			victory: '/outcomes/victory.mp3',
-			defeat: '/outcomes/defeat.mp3',
-			tie: '/outcomes/tie.mp3',
-			drumroll: '/outcomes/drumroll.mp3',
-			trumpet: '/outcomes/trumpet.mp3',
+			marks: 'countdown/marks.mp3',
+			ready: 'countdown/ready.mp3',
+			joust: 'countdown/joust.mp3',
+			three: 'countdown/three.mp3',
+			two: 'countdown/two.mp3',
+			one: 'countdown/one.mp3',
+			zero: 'countdown/zero.mp3',
+			victory: 'outcomes/victory.mp3',
+			defeat: 'outcomes/defeat.mp3',
+			tie: 'outcomes/tie.mp3',
+			drumroll: 'outcomes/drumroll.mp3',
+			trumpet: 'outcomes/trumpet.mp3',
 		};
 
 		this.setupUserGestureListener();

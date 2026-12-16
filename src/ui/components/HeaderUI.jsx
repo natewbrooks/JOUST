@@ -2,44 +2,45 @@ import { useEffect, useState, useRef } from 'react';
 import TextBold from './TextBold';
 import ShieldDisplay from './ShieldDisplay';
 import gameStateManager from '../../GameStateManager';
+import { getAssetPath } from '../../utils/AssetPath';
 
 function HeaderUI() {
 	const [shields, setShields] = useState([
 		{
 			name: 'Lion',
-			path: '/ui/shields/LionShield.png',
+			path: getAssetPath('/ui/shields/LionShield.png'),
 		},
 		{
 			name: 'Goat',
-			path: '/ui/shields/GoatShield.png',
+			path: getAssetPath('/ui/shields/GoatShield.png'),
 		},
 		{
 			name: 'Owl',
-			path: '/ui/shields/OwlShield.png',
+			path: getAssetPath('/ui/shields/OwlShield.png'),
 		},
 		{
 			name: 'Bear',
-			path: '/ui/shields/BearShield.png',
+			path: getAssetPath('/ui/shields/BearShield.png'),
 		},
 		{
 			name: 'Horse',
-			path: '/ui/shields/HorseShield.png',
+			path: getAssetPath('/ui/shields/HorseShield.png'),
 		},
 		{
 			name: 'Bull',
-			path: '/ui/shields/BullShield.png',
+			path: getAssetPath('/ui/shields/BullShield.png'),
 		},
 		{
 			name: 'Griffon',
-			path: '/ui/shields/GriffonShield.png',
+			path: getAssetPath('/ui/shields/GriffonShield.png'),
 		},
 		{
 			name: 'Stag',
-			path: '/ui/shields/StagShield.png',
+			path: getAssetPath('/ui/shields/StagShield.png'),
 		},
 		{
 			name: 'Crow',
-			path: '/ui/shields/CrowShield.png',
+			path: getAssetPath('/ui/shields/CrowShield.png'),
 		},
 	]);
 
@@ -73,7 +74,7 @@ function HeaderUI() {
 	return (
 		<div className='banner relative'>
 			<img
-				src={'/ui/HorizontalWoodenBeam.png'}
+				src={getAssetPath('/ui/HorizontalWoodenBeam.png')}
 				className='absolute scale-x-105 w-full -translate-y-8 z-0 h-[100px]'
 				alt='Beam'
 			/>
@@ -94,7 +95,7 @@ function HeaderUI() {
 			</div>
 			<div className={`w-full relative mt-2`}>
 				<img
-					src={`/ui/ScrollBanner.png`}
+					src={getAssetPath('/ui/ScrollBanner.png')}
 					className={`w-full h-[140px] absolute`}
 					alt={`Scroll Header Banner`}
 				/>

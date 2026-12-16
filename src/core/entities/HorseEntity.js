@@ -1,6 +1,7 @@
 // core/entities/HorseEntity.js
 import * as THREE from 'three';
 import { AnimationLoader } from '../../utils/AnimationLoader';
+import { getAssetPath } from '../../utils/AssetPath';
 
 export class HorseEntity {
 	constructor(scene, position, flipped, isPlayer) {
@@ -10,7 +11,7 @@ export class HorseEntity {
 		this.isPlayer = isPlayer;
 
 		this.modelPath = '/models/horse/Horse.glb';
-		this.materialPath = '/models/horse/Materials/';
+		this.materialPath = getAssetPath('/models/horse/Materials');
 		this.materials = {
 			White: this.materialPath + '/MaterialWhite.png',
 			Gray: this.materialPath + '/MaterialGray.png',

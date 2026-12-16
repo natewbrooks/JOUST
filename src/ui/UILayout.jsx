@@ -8,6 +8,7 @@ import { useModal } from '../contexts/ModalContext';
 import GameMenu from './components/GameMenu';
 import audioManager from '../utils/AudioManager';
 import CountdownModal from './components/CountdownModal';
+import { getAssetPath } from '../utils/AssetPath';
 
 function UILayout() {
 	const [countdown, setCountdown] = useState(3);
@@ -108,17 +109,17 @@ function UILayout() {
 						{/* Blue Bear Shields (left side) */}
 						<div className='flex flex-col justify-end h-full pl-9 space-y-6 pb-32'>
 							<img
-								src='/ui/shields/side/BearSideShield.png'
+								src={getAssetPath('/ui/shields/side/BearSideShield.png')}
 								alt='Bear Side Shield 1'
 								className='z-80 h-[120px]'
 							/>
 							<img
-								src='/ui/shields/side/BearSideShield.png'
+								src={getAssetPath('/ui/shields/side/BearSideShield.png')}
 								alt='Bear Side Shield 2'
 								className='z-80 h-[120px]'
 							/>
 							<img
-								src='/ui/shields/side/BearSideShield.png'
+								src={getAssetPath('/ui/shields/side/BearSideShield.png')}
 								alt='Bear Side Shield 3'
 								className='z-80 h-[120px]'
 							/>
@@ -127,17 +128,17 @@ function UILayout() {
 						{/* Red Lion Shields (right side) */}
 						<div className='flex flex-col justify-end h-full pr-9 space-y-6 pb-32'>
 							<img
-								src='/ui/shields/side/LionSideShield.png'
+								src={getAssetPath('/ui/shields/side/LionSideShield.png')}
 								alt='Lion Side Shield 1'
 								className='z-80 h-[120px]'
 							/>
 							<img
-								src='/ui/shields/side/LionSideShield.png'
+								src={getAssetPath('/ui/shields/side/LionSideShield.png')}
 								alt='Lion Side Shield 2'
 								className='z-80 h-[120px]'
 							/>
 							<img
-								src='/ui/shields/side/LionSideShield.png'
+								src={getAssetPath('/ui/shields/side/LionSideShield.png')}
 								alt='Lion Side Shield 3'
 								className='z-80 h-[120px]'
 							/>
@@ -146,13 +147,13 @@ function UILayout() {
 				</div>
 
 				<img
-					src={'/ui/VerticalWoodenBeam.png'}
+					src={getAssetPath('/ui/VerticalWoodenBeam.png')}
 					className='w-[100px] absolute h-screen scale-y-120 top-0 -translate-x-6'
 					alt='Wooden Beam Left'
 				/>
 
 				<img
-					src={'/ui/VerticalWoodenBeam.png'}
+					src={getAssetPath('/ui/VerticalWoodenBeam.png')}
 					className='w-[100px] h-screen scale-y-120 absolute right-0 top-0 translate-x-6 rotate-180'
 					alt='Wooden Beam Right'
 				/>
