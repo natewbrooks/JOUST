@@ -97,7 +97,6 @@ function App() {
 					}}></div>
 			</div>
 			<UILayout />
-			{/* <HomePage /> */}
 		</>
 	);
 }

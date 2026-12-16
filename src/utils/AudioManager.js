@@ -70,9 +70,11 @@ class AudioManager {
 
 	async preloadDefaultAudio() {
 		try {
-			await this.loadAll(this.defaultAudioFiles);
+			// Start the music without waiting for the other files
+			const { bg, ...effects } = this.defaultAudioFiles;
+			const music = this.load('bg', bg).then(() => this.playMusic('bg', { volume: 0.2 }));
+			await Promise.all([music, this.loadAll(effects)]);
 			console.log('Default audio files preloaded');
-			this.playMusic('bg', { volume: 0.2 });
 		} catch (error) {
 			console.error('Failed to preload default audio:', error);
 		}
