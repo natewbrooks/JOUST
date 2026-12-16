@@ -75,14 +75,13 @@ function HomePage({ onPlay }) {
 					disabled={audioMuted}
 				/>
 			</div>
-			<div className='h-full w-full flex items-end justify-center absolute p-30'>
-				<img
-					src={getAssetPath('/ui/homepage/PlayButton.png')}
-					className='w-[360px] h-[90px] z-100 cursor-pointer hover:opacity-90 active:scale-[99%] mb-12'
-					alt='Play Button'
-					onClick={handlePlayClick}
-				/>
-			</div>
+			{/* the background stretches with the window, so place this by percent to stay under the shields */}
+			<img
+				src={getAssetPath('/ui/homepage/PlayButton.png')}
+				className='absolute left-1/2 top-[79%] h-[min(90px,14vh,16vw)] aspect-[4/1] -translate-x-1/2 -translate-y-1/2 z-100 cursor-pointer hover:opacity-90 active:scale-[99%]'
+				alt='Play Button'
+				onClick={handlePlayClick}
+			/>
 		</div>
 	);
 }
